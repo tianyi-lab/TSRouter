@@ -11,6 +11,9 @@ model_path/
 __pycache__/
 *.pyc
 
+# Candidate inference outputs
+evaluation/results/
+
 # Checkpoints / logs
 *.pth
 *.pt
