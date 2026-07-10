@@ -66,9 +66,7 @@ datasets/TSRBench/
 
 ## 🤖 Candidate Model Inference
 
-TSRouter routes each query to one of six open-source candidate models — LLMs (`Qwen3-8B`, `Qwen3-32B`, `Llama-3.3-70B-Instruct`) for the text modality and VLMs (`Qwen3-VL-8B-Instruct`, `Qwen3-VL-32B-Instruct`, `GLM-4.5V`) for the visual and mix modalities. The `inference/` scripts run these candidates on TSRBench with [vLLM](https://github.com/vllm-project/vllm) to produce the oracle correctness scores the router is trained on.
-
-> **Note:** `data/oracle_full.csv` already contains the oracle scores of all candidates, so this step is **optional** — you only need it to reproduce the oracle from scratch or to add new candidate models. Edit the `MODELS` array in each `.sh` file to change which models are run.
+TSRouter routes each query to one of six open-source candidate models — LLMs (`Qwen3-8B`, `Qwen3-32B`, `Llama-3.3-70B-Instruct`) for the text modality and VLMs (`Qwen3-VL-8B-Instruct`, `Qwen3-VL-32B-Instruct`, `GLM-4.5V`) for the visual and mix modalities. The `inference/` scripts run these candidates on TSRBench with [vLLM](https://github.com/vllm-project/vllm) to produce the oracle correctness scores the router is trained on. This step is **required** before training (edit the `MODELS` array in each `.sh` file to change which models are run).
 
 ```bash
 pip install vllm
@@ -87,15 +85,19 @@ bash inference/vision_opensource/vision_inference_opensource.sh
 bash inference/multimodal_opensource/multimodal_inference_opensource.sh
 ```
 
-### Scoring the outputs
+### Building the oracle
 
-Inference outputs are written to `evaluation/results/<modality>/<dataset>_<model>/generated_answer.json`. Score a model across all tasks with:
+Inference outputs are written to `evaluation/results/<modality>/<dataset>_<model>/generated_answer.json`. Score every generated answer against the TSRBench ground truth and assemble the oracle files:
+
+```bash
+python evaluation/build_oracle.py
+```
+
+This writes `data/oracle_full.csv` (per-query correctness of every candidate: `task_type, file, line_idx, candidate, modality, score`) and `data/token_counts.json` (per-query token counts used for cost computation). To inspect a single model's per-task and overall accuracy, use:
 
 ```bash
 python evaluation/evaluate.py --model Qwen/Qwen3-8B --modality text --workdir ./evaluation
 ```
-
-This prints per-task and overall accuracy. The resulting correctness indicators per query correspond to the rows of `data/oracle_full.csv` (`task_type, file, line_idx, candidate, modality, score`).
 
 ## 🎯 Train and Evaluate TSRouter
 
@@ -105,7 +107,7 @@ Run the full pipeline (data construction → GNN training → evaluation):
 python run_exp.py
 ```
 
-The first run automatically generates all intermediate artifacts — query, task, modality, and model node embeddings (via a sentence-transformer) and `data/router_data.csv` — from the downloaded TSRBench data and the shipped `data/oracle_full.csv`. No prebuilt embeddings are needed.
+The first run automatically generates all intermediate artifacts — query, task, modality, and model node embeddings (via a sentence-transformer) and `data/router_data.csv` — from the downloaded TSRBench data and the oracle built in the previous step. No prebuilt data ships with this repository.
 
 Useful options:
 
@@ -117,8 +119,8 @@ python run_exp.py --alpha 0.7                  # Custom performance-cost trade-o
 
 Notes:
 
-- `data/oracle_full.csv` ships with this repo and contains the oracle correctness scores of all candidate modality-model pairs, so you do **not** need to re-run the candidate models to train the router.
-- To re-collect oracle scores yourself (e.g., for new candidate models), run the scripts in [Candidate Model Inference](#-candidate-model-inference) and score the outputs with `evaluation/evaluate.py`.
+- Training requires `data/oracle_full.csv`, generated in [Candidate Model Inference](#-candidate-model-inference) above. `data/token_counts.json` is optional — if absent, cost computation falls back to fixed token counts.
+- The repository ships **no precomputed data**: the oracle comes from the inference step, and everything else (query/task/modality/model embeddings, `data/router_data.csv`) is generated automatically on the first `run_exp.py` run.
 
 ## 📖 Citation
 
