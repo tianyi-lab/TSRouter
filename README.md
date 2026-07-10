@@ -1,16 +1,49 @@
-# TSRouter: Dynamic Modality-Model Selection for Time Series Reasoning
+<h1 align="center">
+  TSRouter: Dynamic Modality-Model Selection for Time Series Reasoning
+</h1>
 
-Official implementation of **[TSRouter: Dynamic Modality-Model Selection for Time Series Reasoning](https://github.com/tianyi-lab/TSRouter)** (COLM 2026).
+<p align="center">
+  <strong>COLM 2026</strong>
+</p>
 
-TSRouter is a graph-based dynamic routing framework that jointly selects the best **modality** (text / visual / mix) and **model** (LLM or VLM) for each time series reasoning query.
+<p align="center">
+  📄 <a href="https://github.com/tianyi-lab/TSRouter"><strong>Paper</strong></a> |
+  🤗 <a href="https://huggingface.co/datasets/umd-zhou-lab/TSRBench"><strong>Dataset</strong></a> |
+  🛠️ <a href="https://github.com/tianyi-lab/TSRBench"><strong>TSRBench</strong></a>
+</p>
 
-LLMs and VLMs have complementary strengths on time series data: LLMs read time series as text sequences and preserve exact numerical detail, while VLMs capture global patterns by visualizing time series but may lose fine-grained information. Models also differ widely in task-specific expertise and inference cost. TSRouter constructs a heterogeneous graph over **task, query, modality, and model** nodes to contextualize the interactions among query characteristics, modality attributes, and model capabilities, and formulates routing as a candidate-scoring problem: each modality-model pair is evaluated based on user-defined performance-cost preferences to select the optimal candidate.
+<p align="center">
+  <a href="https://yu-fangxu.github.io/">Fangxu Yu</a><sup>1</sup>,
+  <a href="https://ft2023.github.io/taofeng.github.io/">Tao Feng</a><sup>2</sup>,
+  <a href="https://zhishanq.github.io/">Dehai Min</a><sup>3</sup>,
+  <a href="https://lcheng.org/">Lu Cheng</a><sup>3</sup>,
+  <a href="https://siebelschool.illinois.edu/about/people/all-faculty/geliu">Ge Liu</a><sup>2</sup>,
+  <a href="https://tianyizhou.github.io/">Tianyi Zhou</a><sup>4</sup>
+</p>
 
-Across four distinct time series reasoning tasks, TSRouter substantially outperforms diverse routing baselines (16%–46% relative improvement), generalizes zero-shot to unseen models and novel tasks, and preserves high performance while reducing computational overhead through cost-aware optimization.
+<p align="center">
+  <sup>1</sup>University of Maryland, College Park &nbsp;
+  <sup>2</sup>University of Illinois Urbana-Champaign &nbsp;
+  <sup>3</sup>University of Illinois Chicago &nbsp;
+  <sup>4</sup>Mohamed Bin Zayed University of Artificial Intelligence
+</p>
 
 <img src="main_arch.png" width="100%" />
 
-## Repository Structure
+## 🔥 Overview
+
+**TSRouter** is a graph-based dynamic routing framework that jointly selects the best **modality** (text / visual / mix) and **model** (LLM or VLM) for each time series reasoning query.
+
+LLMs and VLMs have complementary strengths on time series data: LLMs read time series as text sequences and preserve exact numerical detail, while VLMs capture global patterns by visualizing time series but may lose fine-grained information. Models also differ widely in task-specific expertise and inference cost. TSRouter constructs a heterogeneous graph over **task, query, modality, and model** nodes to contextualize the interactions among query characteristics, modality attributes, and model capabilities, and formulates routing as a candidate-scoring problem: each modality-model pair is evaluated based on user-defined performance-cost preferences to select the optimal candidate.
+
+## 🚀 Key Features
+
+- 🧭 **Joint modality-model routing**: routes each query to the optimal modality-model pair among text LLMs and visual/mix VLMs, rather than selecting a model alone.
+- 🕸️ **4-partite heterogeneous graph**: task, query, modality, and model nodes encoded with a Heterogeneous Graph Transformer contextualize query characteristics, modality attributes, and model capabilities.
+- 💰 **Cost-aware optimization**: a single `alpha` knob trades off performance against inference cost ("Performance First" / "Balance" / "Cost First"), preserving accuracy while reducing computational overhead.
+- 🔌 **Zero-shot plug-and-play generalization**: routes to unseen models and novel tasks without retraining, and substantially outperforms diverse routing baselines with 16%–46% relative improvements on four time series reasoning task categories.
+
+## 📁 Repository Structure
 
 ```
 ├── run_exp.py                     # Entry point: data construction + GNN training + evaluation
@@ -40,7 +73,7 @@ Across four distinct time series reasoning tasks, TSRouter substantially outperf
     └── token_counts.json          # Per-query token counts for cost computation
 ```
 
-## Installation
+## 🖥️ Installation
 
 ```bash
 conda create -n tsrouter python=3.10 -y
@@ -48,7 +81,7 @@ conda activate tsrouter
 pip install -r requirements.txt
 ```
 
-## Download the Dataset
+## 📥 Download the Dataset
 
 TSRouter is trained and evaluated on [TSRBench](https://huggingface.co/datasets/umd-zhou-lab/TSRBench) (4,125 time series reasoning problems across perception, reasoning, prediction, and decision-making). Download it from Hugging Face:
 
@@ -66,7 +99,7 @@ datasets/TSRBench/
 └── decision/{qualitative,quantitative}_decision.jsonl
 ```
 
-## Candidate Model Inference
+## 🤖 Candidate Model Inference
 
 TSRouter routes each query to one of six candidate models — LLMs (`qwen3-8b`, `qwen3-32b`, `llama-3.3-70b-instruct-turbo`) for the text modality and VLMs (`qwen3-vl-8b-instruct`, `qwen3-vl-32b-instruct`, `glm-4.5v`) for the visual and mix modalities. The `inference/` scripts run these candidates on TSRBench to produce the oracle correctness scores the router is trained on.
 
@@ -111,7 +144,7 @@ python evaluation/evaluate.py --model qwen3-8b --modality text --workdir ./evalu
 
 This prints per-task and overall accuracy. The resulting correctness indicators per query correspond to the rows of `data/oracle_full.csv` (`task_type, file, line_idx, candidate, modality, score`).
 
-## Train and Evaluate TSRouter
+## 🎯 Train and Evaluate TSRouter
 
 Run the full pipeline (data construction → GNN training → evaluation):
 
@@ -130,9 +163,9 @@ python run_exp.py --alpha 0.7                  # Custom performance-cost trade-o
 Notes:
 
 - `data/oracle_full.csv` ships with this repo and contains the oracle correctness scores of all candidate modality-model pairs collected via real API evaluation, so you do **not** need to re-query the candidate models to train the router.
-- To re-collect oracle scores yourself (e.g., for new candidate models), run the scripts in [Candidate Model Inference](#candidate-model-inference) and score the outputs with `evaluation/evaluate.py`.
+- To re-collect oracle scores yourself (e.g., for new candidate models), run the scripts in [Candidate Model Inference](#-candidate-model-inference) and score the outputs with `evaluation/evaluate.py`.
 
-## Citation
+## 📖 Citation
 
 If you find this work useful, please cite:
 
