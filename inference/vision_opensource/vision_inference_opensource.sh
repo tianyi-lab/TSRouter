@@ -1,6 +1,7 @@
 MODELS=(
 Qwen/Qwen3-VL-8B-Instruct
 Qwen/Qwen3-VL-32B-Instruct
+zai-org/GLM-4.5V
 )
 
 DATASETS=(

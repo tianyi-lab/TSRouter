@@ -8,11 +8,9 @@ For each (query, candidate) pair, we need:
   - effect score: how well this candidate performs on this query
   - cost: normalized cost of using this candidate
 
-Two modes:
-  1. Simulated (use_real_api=False): principled heuristic scores based on
-     known strengths/weaknesses of modality-model combinations.
-  2. Real API (use_real_api=True): call actual LLM/VLM API via OpenRouter
-     and score responses against ground truth.
+Effect scores are loaded from the oracle evaluation (data/oracle_full.csv),
+produced by running the candidate models on TSRBench via the inference/
+scripts and scoring the outputs with evaluation/evaluate.py.
 """
 
 import os
@@ -502,66 +500,6 @@ def construct_router_data(config):
     print(f"  Rows: {len(samples)} x {num_candidates} = {len(df)}")
 
     return df
-
-
-def _compute_real_effect_scores(config, samples, candidates):
-    """
-    Call real LLM/VLM APIs to evaluate each (query, candidate) pair.
-
-    Returns dict: {(q_idx, c_idx): score}
-    """
-    from llm_engine import TSEvaluator
-
-    api_key = config.get("api_key") or os.environ.get("OPENROUTER_API_KEY", "")
-    base_url = config.get("api_base_url", "https://openrouter.ai/api/v1")
-    max_workers = config.get("api_max_workers", 8)
-    max_tokens = config.get("api_max_tokens", 200)
-    max_samples = config.get("max_api_samples", 0)  # 0 = all
-
-    if not api_key:
-        raise ValueError(
-            "API key not found. Set 'api_key' in config or OPENROUTER_API_KEY env var."
-        )
-
-    evaluator = TSEvaluator(api_key=api_key, base_url=base_url)
-
-    eval_samples = samples if max_samples == 0 else samples[:max_samples]
-    if max_samples > 0 and len(samples) > max_samples:
-        print(f"  [Real API] Limiting to {max_samples} samples (of {len(samples)})")
-
-    print(f"\n{'='*60}")
-    print(f"Real API Evaluation")
-    print(f"  Samples: {len(eval_samples)}")
-    print(f"  Candidates: {len(candidates)}")
-    print(f"  Total API calls: {len(eval_samples) * len(candidates)}")
-    print(f"  Base URL: {base_url}")
-    print(f"  Workers: {max_workers}")
-    print(f"{'='*60}")
-
-    scores = evaluator.evaluate_batch(
-        candidates=candidates,
-        samples=eval_samples,
-        max_workers=max_workers,
-        max_tokens=max_tokens,
-    )
-
-    # For samples beyond max_api_samples, fall back to simulated scores
-    if max_samples > 0 and len(samples) > max_samples:
-        import random as rnd
-        rng_fb = rnd.Random(config.get("random_seed", 42))
-        for q_idx in range(max_samples, len(samples)):
-            sample = samples[q_idx]
-            for c_idx, cand in enumerate(candidates):
-                scores[(q_idx, c_idx)] = simulate_effect_score(
-                    task_type=sample["task_type"],
-                    modality=cand["modality"],
-                    model_type=cand["model_type"],
-                    model_name=cand["model"],
-                    ts_length=sample.get("ts_length", 50),
-                    rng=rng_fb,
-                )
-
-    return scores
 
 
 if __name__ == "__main__":

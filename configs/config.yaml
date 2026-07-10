@@ -40,26 +40,6 @@ task_category_map:
   qualitative_decision: decision_making
   quantitative_decision: decision_making
 
-# ── Real API settings ──────────────────────────────────────────────────────
-# Set use_real_api: true to evaluate candidates via real API calls instead of
-# simulated heuristic scores.
-use_real_api: true
-
-# API credentials: set your key here or via the OPENROUTER_API_KEY env var.
-# Any OpenAI-compatible endpoint works (adjust api_base_url accordingly).
-api_key: ""
-api_base_url: "https://openrouter.ai/api/v1"
-
-# Max parallel API workers (increase for faster evaluation, watch rate limits)
-api_max_workers: 8
-
-# Max tokens for model responses (keep short to reduce cost)
-api_max_tokens: 4096
-
-# Limit real-API evaluation to first N samples (0 = all samples).
-# Remaining samples will use simulated scores as fallback.
-max_api_samples: 0
-
 # ── GNN training config ────────────────────────────────────────────────────
 seed: 1881
 model_path: 'model_path/best_model.pth'

@@ -1,6 +1,7 @@
 MODELS=(
 Qwen/Qwen3-8B
 Qwen/Qwen3-32B
+meta-llama/Llama-3.3-70B-Instruct
 )
 
 DATASETS=(

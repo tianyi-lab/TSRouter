@@ -24,8 +24,8 @@ parser.add_argument("--model", type=str, default="gpt-4o", help="The model to us
 parser.add_argument("--workdir", type=str, default=".", help="Working directory to save results.")
 parser.add_argument("--dataset", type=str, required=True, help="Path to the input JSON dataset file.")
 parser.add_argument("--num-workers", type=int, default=8, help="Number of parallel processes to run (reduced from 16 for rate limiting).")
-parser.add_argument("--openai-api-key", type=str, required=True, help="OpenAI API key")
-parser.add_argument("--openai-base-url", type=str, default=None, help="OpenAI Base URL (optional)")
+parser.add_argument("--openai-api-key", type=str, default="EMPTY", help="API key (EMPTY for local vLLM)")
+parser.add_argument("--openai-base-url", type=str, default="http://localhost:8000/v1", help="OpenAI-compatible base URL (local vLLM server)")
 parser.add_argument("--reasoning-effort", type=str, default="minimal", help="Reasoning effort level to send to the API (e.g., minimal, moderate, extensive)")
 args = parser.parse_args()
 
