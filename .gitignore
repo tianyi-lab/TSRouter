@@ -1,0 +1,18 @@
+# Raw datasets (download separately, see README)
+datasets/
+
+# Generated artifacts
+data/router_data.csv
+data/*.npy
+configs/candidate_embeddings.pkl
+model_path/
+
+# Python
+__pycache__/
+*.pyc
+
+# Checkpoints / logs
+*.pth
+*.pt
+*.log
+logs/

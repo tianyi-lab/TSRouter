@@ -1,0 +1,82 @@
+{
+    "LLMs": {
+        "qwen3-8b": {
+            "feature": "A small text-only language model with 8 billion parameters from Alibaba. It offers fast inference at low cost (input: $0.12/M tokens, output: $0.45/M tokens), making it suitable for tasks that require quick, cost-efficient responses. Its compact scale trades off depth of reasoning for speed and affordability.",
+            "input_price": 0.12,
+            "output_price": 0.45,
+            "modalities": [
+                "text"
+            ],
+            "split": "adopted"
+        },
+        "qwen3-32b": {
+            "feature": "A medium-sized text-only language model with 32 billion parameters from Alibaba. It provides a stronger capacity for analytical and mathematical reasoning than smaller models, at a moderate cost (input: $0.16/M tokens, output: $0.64/M tokens). It balances capability and efficiency for tasks requiring careful quantitative analysis.",
+            "input_price": 0.16,
+            "output_price": 0.64,
+            "modalities": [
+                "text"
+            ],
+            "split": "adopted"
+        },
+        "llama-3.3-70b-instruct-turbo": {
+            "feature": "A large text-only language model with 70 billion parameters from Meta. Its scale provides advanced capabilities for complex multi-step logical inference and nuanced language understanding, at a higher cost (input: $0.25/M tokens, output: $0.75/M tokens). It is best suited for demanding tasks where smaller models fall short.",
+            "input_price": 0.25,
+            "output_price": 0.75,
+            "modalities": [
+                "text"
+            ],
+            "split": "adopted"
+        },
+        "qwen3.5-397b-a17b": {
+            "feature": "A very large mixture-of-experts text-only language model from Alibaba, with 397 billion total parameters and 17 billion active parameters per forward pass. Its MoE architecture delivers strong reasoning capabilities at a relatively moderate active compute cost, though pricing reflects its scale (input: $0.65/M tokens, output: $3.60/M tokens). It is designed for complex analytical tasks requiring deep multi-step thinking.",
+            "input_price": 0.65,
+            "output_price": 3.6,
+            "modalities": [
+                "text"
+            ],
+            "split": "ood"
+        }
+    },
+    "VLMs": {
+        "qwen3-vl-8b-instruct": {
+            "feature": "A small vision-language model with 8 billion parameters from Alibaba, supporting both visual and multimodal inputs. It offers cost-effective visual understanding at low cost (input: $0.12/M tokens, output: $0.45/M tokens), suitable for straightforward visual perception tasks where computational budget is limited.",
+            "input_price": 0.12,
+            "output_price": 0.45,
+            "modalities": [
+                "visual",
+                "mix"
+            ],
+            "split": "adopted"
+        },
+        "qwen3-vl-32b-instruct": {
+            "feature": "A powerful vision-language model with 32 billion parameters from Alibaba, supporting both visual and multimodal inputs. It combines strong visual perception with solid analytical reasoning capabilities, at a moderate cost (input: $0.16/M tokens, output: $0.64/M tokens). It is well-suited for tasks requiring sophisticated interpretation of visual inputs.",
+            "input_price": 0.16,
+            "output_price": 0.64,
+            "modalities": [
+                "visual",
+                "mix"
+            ],
+            "split": "adopted"
+        },
+        "glm-4.5v": {
+            "feature": "A large mixture-of-experts vision-language model with 106 billion parameters from Zhipu AI, supporting both visual and multimodal inputs. Its MoE architecture enables efficient scaling with strong visual and domain-specific capabilities, at a higher cost (input: $0.20/M tokens, output: $1.10/M tokens). It is designed for tasks demanding nuanced visual judgment and quantitative analysis.",
+            "input_price": 0.2,
+            "output_price": 1.1,
+            "modalities": [
+                "visual",
+                "mix"
+            ],
+            "split": "adopted"
+        },
+        "kimi-k2.5": {
+            "feature": "A large vision-language model from Moonshot AI with built-in chain-of-thought reasoning capabilities, supporting both visual and multimodal inputs. It combines strong visual perception with multi-step logical reasoning, at a moderate cost (input: $0.5/M tokens, output: $2.80/M tokens). It is suited for tasks requiring integrated visual understanding and structured inference.",
+            "input_price": 0.5,
+            "output_price": 2.8,
+            "modalities": [
+                "visual",
+                "mix"
+            ],
+            "split": "ood"
+        }
+    }
+}

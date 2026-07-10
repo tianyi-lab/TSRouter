@@ -1,0 +1,9 @@
+torch>=2.0
+torch-geometric>=2.4
+sentence-transformers>=2.7
+scikit-learn
+pandas
+numpy
+pyyaml
+matplotlib
+openai>=1.0

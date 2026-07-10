@@ -1,0 +1,80 @@
+# TS-Router Configuration
+
+# Data paths
+datasets_root: 'datasets'
+model_descriptions_path: 'configs/model_descriptions.json'
+candidate_embedding_path: 'configs/candidate_embeddings.pkl'
+saved_router_data_path: 'data/router_data.csv'
+
+# Sampling config
+random_seed: 42
+
+# Oracle effect scores (from real API evaluation)
+oracle_csv_path: 'data/oracle_full.csv'
+
+# Modalities
+modalities:
+  - text
+  - visual
+  - mix
+
+# Task categories (4 macro groups)
+task_types:
+  - perception
+  - reasoning
+  - prediction
+  - decision_making
+
+# Mapping: original fine-grained task_type → macro category
+task_category_map:
+  perception: perception
+  abductive_reasoning: reasoning
+  causal_reasoning: reasoning
+  deductive_reasoning: reasoning
+  etiological_reasoning: reasoning
+  inductive_reasoning: reasoning
+  numerical_reasoning: reasoning
+  temporal_relation_reasoning: reasoning
+  event_prediction: prediction
+  time_series_forecasting: prediction
+  qualitative_decision: decision_making
+  quantitative_decision: decision_making
+
+# ── Real API settings ──────────────────────────────────────────────────────
+# Set use_real_api: true to evaluate candidates via real API calls instead of
+# simulated heuristic scores.
+use_real_api: true
+
+# API credentials: set your key here or via the OPENROUTER_API_KEY env var.
+# Any OpenAI-compatible endpoint works (adjust api_base_url accordingly).
+api_key: ""
+api_base_url: "https://openrouter.ai/api/v1"
+
+# Max parallel API workers (increase for faster evaluation, watch rate limits)
+api_max_workers: 8
+
+# Max tokens for model responses (keep short to reduce cost)
+api_max_tokens: 4096
+
+# Limit real-API evaluation to first N samples (0 = all samples).
+# Remaining samples will use simulated scores as fallback.
+max_api_samples: 0
+
+# ── GNN training config ────────────────────────────────────────────────────
+seed: 1881
+model_path: 'model_path/best_model.pth'
+train_epoch: 500
+scenario: "Performance First"  # "Performance First", "Balance", "Cost First"
+candidate_num: 9   # 3 LLMs x text + 3 VLMs x (visual+mix) = 3 + 6 = 9
+learning_rate: 0.0005
+weight_decay: 0.00001
+train_mask_rate: 0.3
+batch_size: 128
+num_task: 4
+num_modality: 3    # text, visual, mix
+num_model: 6       # qwen3-8b, qwen3-32b, llama-3.3-70b, qwen3-vl-8b, qwen3-vl-32b, glm-4.5v
+split_ratio: [0.7, 0.1, 0.2]
+embedding_dim: 128
+edge_dim: 4        # [type_tq, type_ml, effect, cost]
+num_layers: 2
+label_temperature: 0.1   # softmax temperature for soft labels
