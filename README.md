@@ -105,6 +105,8 @@ Run the full pipeline (data construction → GNN training → evaluation):
 python run_exp.py
 ```
 
+The first run automatically generates all intermediate artifacts — query, task, modality, and model node embeddings (via a sentence-transformer) and `data/router_data.csv` — from the downloaded TSRBench data and the shipped `data/oracle_full.csv`. No prebuilt embeddings are needed.
+
 Useful options:
 
 ```bash
