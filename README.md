@@ -8,6 +8,8 @@ LLMs and VLMs have complementary strengths on time series data: LLMs read time s
 
 Across four distinct time series reasoning tasks, TSRouter substantially outperforms diverse routing baselines (16%–46% relative improvement), generalizes zero-shot to unseen models and novel tasks, and preserves high performance while reducing computational overhead through cost-aware optimization.
 
+<img src="main_arch.png" width="100%" />
+
 ## Repository Structure
 
 ```
