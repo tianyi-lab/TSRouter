@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  📄 <a href="https://github.com/tianyi-lab/TSRouter"><strong>Paper</strong></a> |
+  📄 <a href="https://arxiv.org/abs/2607.08940"><strong>Paper</strong></a> |
   🤗 <a href="https://huggingface.co/datasets/umd-zhou-lab/TSRBench"><strong>Dataset</strong></a> |
   🛠️ <a href="https://github.com/tianyi-lab/TSRBench"><strong>TSRBench</strong></a>
 </p>
